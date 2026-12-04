@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartFind - Match Results</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .match-card {
+            background: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        h2 {
+            color: #2563eb;
+        }
+
+        .similarity {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>AI Matching Lost and Found Items</h2>
+
+    {% if matches %}
+
+        {% for match in matches %}
+
+            <div class="match-card">
+
+                <h3>Lost Item: {{ match.lost.item_name }}</h3>
+
+                <p>
+                    Found Item: {{ match.found.item_name }}
+                </p>
+
+                <p>
+                    Lost Description:
+                    {{ match.lost.description }}
+                </p>
+
+                <p>
+                    Found Description:
+                    {{ match.found.description }}
+                </p>
+
+                <p>
+                    Lost Location:
+                    {{ match.lost.location }}
+                </p>
+
+                <p>
+                    Found Location:
+                    {{ match.found.location }}
+                </p>
+
+                <p class="similarity">
+                    Match Percentage:
+                    {{ match.similarity }}%
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h3>No Matching Items Found Yet!</h3>
+
+    {% endif %}
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

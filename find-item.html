@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Find My Item - SmartFind</title>
+</head>
+<body>
+
+    <h1>Find My Item</h1>
+
+    <p>Report your lost item and let SmartFind help find a match.</p>
+
+    <form action="{{ url_for('find_item') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <label>Item name:</label>
+        <input type="text" name="item_name" required>
+
+        <br><br>
+
+        <label>Description:</label>
+        <textarea name="description" required></textarea>
+
+        <br><br>
+
+        <label>Category:</label>
+        <select name="category" required>
+            <option value="">Select category</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Documents">Documents</option>
+            <option value="Wallet">Wallet</option>
+            <option value="Keys">Keys</option>
+            <option value="Bag">Bag</option>
+            <option value="Jewelry">Jewelry</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <br><br>
+
+        <label>Location lost:</label>
+        <input type="text"
+               name="location_lost"
+               placeholder="Where did you lose it?"
+               required>
+
+        <br><br>
+
+        <label>Date lost:</label>
+        <input type="date"
+               name="item_date"
+               required>
+
+        <br><br>
+
+        <label>Upload item image:</label>
+        <input type="file"
+               name="image"
+               accept="image/*">
+
+        <br><br>
+
+        <button type="submit">Submit Lost Item</button>
+
+    </form>
+
+    <br>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

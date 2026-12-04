@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Find | Lost and Found</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <a href="/" class="logo">Smart<span>Find</span></a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="/about">About</a>
+            </div>
+
+            <a href="#how-it-works" class="nav-button">Get Started</a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tagline">AI POWERED LOST AND FOUND PLATFORM</p>
+
+            <h1>Lost Something?<br>
+                <span>Let's Find It Together.</span>
+            </h1>
+
+            <p class="hero-description">
+                Smart Find uses artificial intelligence to connect
+                people who have lost their belongings with people
+                who have found them.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/find-item" class="primary-button">
+                    Find My Item
+                </a>
+<a href="/found-item" class="secondary-button">
+    Found Item
+</a>
+                <a href="#features" class="secondary-button">
+                    Explore Features
+                    <a href="{{ url_for('matches') }}" class="secondary-button">
+    View Matches
+</a>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="image-card">
+                <div class="search-icon">🔍</div>
+                <h3>Smart Matching</h3>
+                <p>AI helps identify possible matching items.</p>
+                <div class="match-status">AI MATCHING READY</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-heading">
+            <p>OUR FEATURES</p>
+            <h2>Find Lost Items Smarter</h2>
+            <span>Everything you need in one platform.</span>
+        </div>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">📷</div>
+                <h3>Image Recognition</h3>
+                <p>AI compares uploaded photos to identify
+                   possible matching belongings.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Instant Alerts</h3>
+                <p>Receive notifications when a possible
+                   match is identified.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Admin Verification</h3>
+                <p>Admin reviews reports and ownership
+                   claims for safer recovery.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3>Location Details</h3>
+                <p>Include the location where an item
+                   was lost or found.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+
+        <div class="section-heading">
+            <p>SIMPLE PROCESS</p>
+            <h2>How Smart Find Works</h2>
+        </div>
+
+        <div class="steps-container">
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <h3>Report Your Item</h3>
+                <p>Upload an image and provide the
+                   details of your lost or found item.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <h3>AI Finds Matches</h3>
+                <p>Our matching system compares item
+                   images and descriptions.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <h3>Get Notified</h3>
+                <p>Receive an alert when a possible
+                   match is available.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">04</div>
+                <h3>Recover Your Item</h3>
+                <p>Complete ownership verification
+                   and arrange a safe return.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Call To Action -->
+    <section class="cta">
+        <h2>Every Lost Item Deserves a Second Chance.</h2>
+        <p>Join Smart Find and help belongings find their way home.</p>
+        <a href="#features" class="primary-button">Explore Smart Find</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>Smart<span>Find</span></h2>
+        <p>AI-Powered Lost and Found System</p>
+        <p class="copyright">
+            © 2026 Smart Find. All rights reserved.
+        </p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+</body>
+</html>

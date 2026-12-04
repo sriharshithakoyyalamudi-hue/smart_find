@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Smart Find</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <h1>Smart<span>Find</span></h1>
+
+        <h2>Welcome, {{ name }}!</h2>
+
+        <p>You have successfully logged into Smart Find.</p>
+
+        <h3>Your Dashboard</h3>
+
+        <p>What would you like to do?</p>
+
+        <div class="dashboard-actions">
+
+            <a href="{{ url_for('home') }}">
+                View Homepage
+            </a>
+
+            <a href="{{ url_for('auth.logout') }}">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
