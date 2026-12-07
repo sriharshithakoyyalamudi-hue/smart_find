@@ -1,5 +1,5 @@
 from flask import Flask, render_template , request,redirect, url_for
-from models import db , Item, User
+from models import db , Item, User, ItemHandover
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import os
@@ -219,6 +219,99 @@ def find_matches(lost_items, found_items):
         matches,
         key=lambda x: x["similarity"],
         reverse=True
+    )
+# ==================================
+# ITEM CONTACT AND HANDOVER
+# ==================================
+
+@app.route(
+    '/handover/<int:lost_id>/<int:found_id>',
+    methods=['GET', 'POST']
+)
+@login_required
+def handover(lost_id, found_id):
+
+    lost = db.session.get(Item, lost_id)
+    found = db.session.get(Item, found_id)
+
+    if lost is None or found is None:
+        return "Item not found", 404
+
+    if lost.item_type != "lost" or found.item_type != "found":
+        return "Invalid item selection", 400
+
+# Verify that these items are a genuine AI match
+    valid_matches = find_matches([lost], [found])
+
+    if not valid_matches:
+        return "These items are not matching items", 403
+    
+    # Only the lost-item owner or finder can access
+    if current_user.id not in [lost.user_id, found.user_id]:
+        return "You are not allowed to access this page", 403
+
+    # Find or create handover record
+    handover_record = ItemHandover.query.filter_by(
+        lost_item_id=lost.id,
+        found_item_id=found.id
+    ).first()
+
+    if handover_record is None:
+        handover_record = ItemHandover(
+            lost_item_id=lost.id,
+            found_item_id=found.id
+        )
+
+        db.session.add(handover_record)
+        db.session.commit()
+
+    # Only the finder can share contact and location details
+    if request.method == "POST":
+
+        if current_user.id != found.user_id:
+            return "Only the finder can share these details", 403
+
+        handover_record.finder_phone = (
+            request.form.get("finder_phone", "").strip()
+        )
+
+        handover_record.meeting_location = (
+            request.form.get("meeting_location", "").strip()
+        )
+
+        share_location = request.form.get("share_location")
+
+        latitude = request.form.get("latitude")
+        longitude = request.form.get("longitude")
+
+        if share_location == "yes" and latitude and longitude:
+            try:
+                handover_record.latitude = float(latitude)
+                handover_record.longitude = float(longitude)
+                handover_record.location_shared = True
+            except ValueError:
+                return "Invalid location coordinates", 400
+        else:
+            handover_record.latitude = None
+            handover_record.longitude = None
+            handover_record.location_shared = False
+
+        db.session.commit()
+
+        return redirect(
+            url_for(
+                "handover",
+                lost_id=lost.id,
+                found_id=found.id
+            )
+        )
+
+    return render_template(
+        "handover.html",
+        lost=lost,
+        found=found,
+        handover=handover_record,
+        is_finder=(current_user.id == found.user_id)
     )
 # Run application
 if __name__ == "__main__":
