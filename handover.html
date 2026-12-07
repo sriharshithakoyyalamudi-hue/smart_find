@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartFind - Contact Finder</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #243b6b;
+            text-align: center;
+        }
+
+        .item {
+            background: #f0f4ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #2456a6;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .location-btn {
+            background: #16865b;
+        }
+
+        .details {
+            background: #eaf8ef;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        a {
+            color: #2456a6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>SmartFind - Item Collection</h2>
+
+    <div class="item">
+        <h3>Lost Item</h3>
+        <p><b>Name:</b> {{ lost.item_name }}</p>
+        <p><b>Location:</b> {{ lost.location }}</p>
+    </div>
+
+    <div class="item">
+        <h3>Found Item</h3>
+        <p><b>Name:</b> {{ found.item_name }}</p>
+        <p><b>Location:</b> {{ found.location }}</p>
+    </div>
+
+    {% if is_finder %}
+
+        <h3>Share Your Contact Details</h3>
+
+        <p>
+            You are the finder. You can voluntarily share
+            your contact details and arrange collection.
+        </p>
+
+        <form method="POST">
+
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                name="finder_phone"
+                value="{{ handover.finder_phone or '' }}"
+                placeholder="Enter your phone number"
+            >
+
+            <label>Meeting Location</label>
+            <input
+                type="text"
+                name="meeting_location"
+                value="{{ handover.meeting_location or '' }}"
+                placeholder="Example: College main gate"
+            >
+
+            <label>
+                <input
+                    type="checkbox"
+                    id="share_location"
+                    name="share_location"
+                    value="yes"
+                    {% if handover.location_shared %}checked{% endif %}
+                >
+                I agree to share my current location
+            </label>
+
+            <input type="hidden" name="latitude" id="latitude">
+            <input type="hidden" name="longitude" id="longitude">
+
+            <button
+                type="button"
+                class="location-btn"
+                onclick="getLocation()"
+            >
+                Share My Current Location
+            </button>
+
+            <p id="location_status"></p>
+
+            <button type="submit">
+                Save Contact and Location
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <h3>Finder Contact Details</h3>
+
+        {% if handover.finder_phone or handover.meeting_location %}
+
+            <div class="details">
+
+                <p>
+                    <b>Phone:</b>
+                    {{ handover.finder_phone or "Not shared" }}
+                </p>
+
+                <p>
+                    <b>Meeting Point:</b>
+                    {{ handover.meeting_location or "Not shared" }}
+                </p>
+
+                {% if handover.location_shared
+                      and handover.latitude is not none
+                      and handover.longitude is not none %}
+
+                    <p><b>Shared Location:</b></p>
+
+                    <a
+                        href="https://www.google.com/maps?q={{ handover.latitude }},{{ handover.longitude }}"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        View Finder's Shared Location on Google Maps
+                    </a>
+
+                {% else %}
+
+                    <p>Current location has not been shared.</p>
+
+                {% endif %}
+
+            </div>
+
+        {% else %}
+
+            <p>The finder has not shared their contact details yet.</p>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+<script>
+function getLocation() {
+
+    const checkbox = document.getElementById("share_location");
+    const status = document.getElementById("location_status");
+
+    if (!checkbox.checked) {
+        status.innerText = "Please select the location-sharing checkbox first.";
+        return;
+    }
+
+    if (!navigator.geolocation) {
+        status.innerText = "Location is not supported by this browser.";
+        return;
+    }
+
+    status.innerText = "Requesting your permission...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            document.getElementById("latitude").value =
+                position.coords.latitude;
+
+            document.getElementById("longitude").value =
+                position.coords.longitude;
+
+            status.innerText = "Location captured. Press Save to share it.";
+
+        },
+
+        function(error) {
+
+            status.innerText =
+                "Location permission denied or unavailable.";
+
+        }
+    );
+}
+</script>
+
+</body>
+</html>

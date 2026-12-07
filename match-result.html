@@ -26,6 +26,18 @@
             color: green;
             font-weight: bold;
         }
+        button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
     </style>
 </head>
 
@@ -69,7 +81,13 @@
                     Match Percentage:
                     {{ match.similarity }}%
                 </p>
-
+<a href="{{ url_for(
+    'handover',
+    lost_id=match.lost.id,
+    found_id=match.found.id
+) }}">
+    <button type="button">Contact Finder & Arrange Collection</button>
+</a>
             </div>
 
         {% endfor %}
