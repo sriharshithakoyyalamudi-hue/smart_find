@@ -198,3 +198,69 @@ class Notification(db.Model):
         db.DateTime,
         default=datetime.utcnow
     )
+    # ==================================
+# 5. ITEM HANDOVER TABLE
+# ==================================
+
+class ItemHandover(db.Model):
+
+    __tablename__ = "item_handover"
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    lost_item_id = db.Column(
+        db.Integer,
+        db.ForeignKey("items.id"),
+        nullable=False
+    )
+
+    found_item_id = db.Column(
+        db.Integer,
+        db.ForeignKey("items.id"),
+        nullable=False
+    )
+
+    finder_phone = db.Column(
+        db.String(20)
+    )
+
+    latitude = db.Column(
+        db.Float,
+        nullable=True
+    )
+
+    longitude = db.Column(
+        db.Float,
+        nullable=True
+    )
+
+    meeting_location = db.Column(
+        db.String(255),
+        nullable=True
+    )
+
+    location_shared = db.Column(
+        db.Boolean,
+        default=False
+    )
+
+    status = db.Column(
+        db.String(30),
+        default="Pending"
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow
+    )
+
+    __table_args__ = (
+        db.UniqueConstraint(
+            "lost_item_id",
+            "found_item_id",
+            name="unique_item_handover"
+        ),
+    )
